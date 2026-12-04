@@ -2554,27 +2554,7 @@
         '    busy=false;' +
         '  },160);' +
         '}).catch(e=>{m.style.color="#fca5a5";m.textContent="Gagal membuka kamera: "+e.message;});' +
-        '<\/script>
-<script>
-// Vercel compatibility bridge: existing UI calls remain unchanged.
-(function(){
-  const invoke = (action,args,success,failure) => fetch('/api/guru',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,args})})
-    .then(async r=>{const j=await r.json(); if(!r.ok || !j.success) throw new Error(j.message||'Permintaan gagal'); return j.data;})
-    .then(v=>{if(success) success(v);}).catch(e=>{if(failure) failure(e); else console.error(e);});
-  const run = { _success:null, _failure:null,
-    withSuccessHandler(fn){this._success=fn;return this;},
-    withFailureHandler(fn){this._failure=fn;return this;}
-  };
-  window.google = window.google || {}; window.google.script = window.google.script || {};
-  window.google.script.run = new Proxy(run,{get(target,prop){
-    if(prop in target) return target[prop];
-    if(typeof prop==='symbol') return undefined;
-    return (...args)=>{const s=target._success,f=target._failure;target._success=null;target._failure=null;invoke(String(prop),args,s,f);return target;};
-  }});
-})();
-</script>
-
-</body></html>';
+        '<\/script></body></html>' ;
       win.document.open();
       win.document.write(html);
       win.document.close();
@@ -2862,27 +2842,7 @@
       const win = window.open('', '_blank');
       if (!win) return alert('Jendela laporan diblokir browser. Izinkan pop-up untuk aplikasi ini, lalu coba kembali.');
       win.document.open();
-      win.document.write('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Menyiapkan Laporan Presensi</title></head><body style="font:14px Arial;padding:30px">Menyiapkan laporan presensi...
-<script>
-// Vercel compatibility bridge: existing UI calls remain unchanged.
-(function(){
-  const invoke = (action,args,success,failure) => fetch('/api/guru',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,args})})
-    .then(async r=>{const j=await r.json(); if(!r.ok || !j.success) throw new Error(j.message||'Permintaan gagal'); return j.data;})
-    .then(v=>{if(success) success(v);}).catch(e=>{if(failure) failure(e); else console.error(e);});
-  const run = { _success:null, _failure:null,
-    withSuccessHandler(fn){this._success=fn;return this;},
-    withFailureHandler(fn){this._failure=fn;return this;}
-  };
-  window.google = window.google || {}; window.google.script = window.google.script || {};
-  window.google.script.run = new Proxy(run,{get(target,prop){
-    if(prop in target) return target[prop];
-    if(typeof prop==='symbol') return undefined;
-    return (...args)=>{const s=target._success,f=target._failure;target._success=null;target._failure=null;invoke(String(prop),args,s,f);return target;};
-  }});
-})();
-</script>
-
-</body></html>');
+      win.document.write('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Menyiapkan Laporan Presensi</title></head><body style="font:14px Arial;padding:30px">Menyiapkan laporan presensi...</body></html>');
       win.document.close();
       google.script.run.withSuccessHandler(res => {
         if (!res || !res.success) {
@@ -2907,27 +2867,7 @@
           <p class="note">Catatan: Data ini merupakan rekap administratif presensi. Setiap kejadian perlu diklarifikasi sebelum ditetapkan sebagai dasar tindak lanjut pembinaan. Ketidakhadiran tanpa catatan presensi tidak otomatis disimpulkan sebagai Alpa, kecuali telah dicatat dengan status A pada sistem.</p>
           <div class="foot">Demikian laporan ini dibuat untuk digunakan sebagaimana mestinya.</div>
           <div class="signs" style="justify-content:flex-end"><div class="sign" style="width:55%">Banjar, ................................<br>Petugas Absensi<br><div class="space"></div><u>(........................................)</u></div></div>
-        </main>
-<script>
-// Vercel compatibility bridge: existing UI calls remain unchanged.
-(function(){
-  const invoke = (action,args,success,failure) => fetch('/api/guru',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,args})})
-    .then(async r=>{const j=await r.json(); if(!r.ok || !j.success) throw new Error(j.message||'Permintaan gagal'); return j.data;})
-    .then(v=>{if(success) success(v);}).catch(e=>{if(failure) failure(e); else console.error(e);});
-  const run = { _success:null, _failure:null,
-    withSuccessHandler(fn){this._success=fn;return this;},
-    withFailureHandler(fn){this._failure=fn;return this;}
-  };
-  window.google = window.google || {}; window.google.script = window.google.script || {};
-  window.google.script.run = new Proxy(run,{get(target,prop){
-    if(prop in target) return target[prop];
-    if(typeof prop==='symbol') return undefined;
-    return (...args)=>{const s=target._success,f=target._failure;target._success=null;target._failure=null;invoke(String(prop),args,s,f);return target;};
-  }});
-})();
-</script>
-
-</body></html>`;
+        </main></body></html>`;
         win.document.open(); win.document.write(html); win.document.close(); win.focus();
       }).withFailureHandler(err => {
         win.document.body.innerHTML = '<p style="font:14px Arial;color:#b91c1c">' + esc(err && err.message ? err.message : 'Koneksi gagal saat menyiapkan laporan.') + '</p>';
